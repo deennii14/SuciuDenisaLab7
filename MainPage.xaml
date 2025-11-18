@@ -15,7 +15,7 @@
                 HorizontalOptions="Center" />
 
             <Label
-                Text="Sweeter Than Honey!"
+                Text="Sweeter Than Honey !"
                 FontSize="28"
                 FontAttributes="Bold"
                 TextColor="HotPink"
