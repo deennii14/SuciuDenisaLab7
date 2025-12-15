@@ -8,11 +8,18 @@ public partial class ListEntryPage : ContentPage
     {
         InitializeComponent();
     }
-    protected override async void OnAppearing()
+
+    protected override void OnAppearing()
     {
         base.OnAppearing();
+        _ = LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
         listView.ItemsSource = await App.Database.GetShopListsAsync();
     }
+
     async void OnShopListAddedClicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new ListPage
@@ -20,6 +27,7 @@ public partial class ListEntryPage : ContentPage
             BindingContext = new ShopList()
         });
     }
+
     async void OnListViewItemSelected(object sender, SelectedItemChangedEventArgs e)
     {
         if (e.SelectedItem != null)
@@ -28,6 +36,8 @@ public partial class ListEntryPage : ContentPage
             {
                 BindingContext = e.SelectedItem as ShopList
             });
+
+            listView.SelectedItem = null; 
         }
     }
 }

@@ -12,9 +12,24 @@ namespace SuciuDenisaLab7.Data
         public ShoppingListDatabase(string dbPath)
         {
             _database = new SQLiteAsyncConnection(dbPath);
+
+            _database.CreateTableAsync<Shop>().Wait();
             _database.CreateTableAsync<ShopList>().Wait();
             _database.CreateTableAsync<Product>().Wait();
             _database.CreateTableAsync<ListProduct>().Wait();
+        }
+
+        public Task<List<Shop>> GetShopsAsync()
+        {
+            return _database.Table<Shop>().ToListAsync();
+        }
+
+        public Task<int> SaveShopAsync(Shop shop)
+        {
+            if (shop.ID != 0)
+                return _database.UpdateAsync(shop);
+            else
+                return _database.InsertAsync(shop);
         }
 
         public Task<List<ShopList>> GetShopListsAsync()
@@ -25,8 +40,8 @@ namespace SuciuDenisaLab7.Data
         public Task<ShopList> GetShopListAsync(int id)
         {
             return _database.Table<ShopList>()
-                .Where(i => i.ID == id)
-                .FirstOrDefaultAsync();
+                            .Where(i => i.ID == id)
+                            .FirstOrDefaultAsync();
         }
 
         public Task<int> SaveShopListAsync(ShopList slist)
@@ -42,6 +57,12 @@ namespace SuciuDenisaLab7.Data
             return _database.DeleteAsync(slist);
         }
 
+
+        public Task<List<Product>> GetProductsAsync()
+        {
+            return _database.Table<Product>().ToListAsync();
+        }
+
         public Task<int> SaveProductAsync(Product product)
         {
             if (product.ID != 0)
@@ -53,11 +74,6 @@ namespace SuciuDenisaLab7.Data
         public Task<int> DeleteProductAsync(Product product)
         {
             return _database.DeleteAsync(product);
-        }
-
-        public Task<List<Product>> GetProductsAsync()
-        {
-            return _database.Table<Product>().ToListAsync();
         }
 
         public Task<int> SaveListProductAsync(ListProduct listp)
